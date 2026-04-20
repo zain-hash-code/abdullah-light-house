@@ -1,0 +1,505 @@
+{
+  "site": {
+    "name": "Abdullah Light House",
+    "tagline": "Chandeliers, ceiling classics & gallery lighting — Bahawalpur",
+    "description": "We offer premium chandeliers, fancy décor lights, and stylish home lighting solutions. From modern designs to luxury statement pieces, our store has everything to brighten your home with elegance. Quality products, affordable prices, and trusted local service — your go-to spot for beautiful home lighting in Bahawalpur.",
+    "url": "https://abdullahlighthouse.com",
+    "locale": "en_PK",
+    "themeColor": "#b8943f",
+    "skipToMainLabel": "Skip to main content",
+    "navWhatsappLabel": "WhatsApp"
+  },
+  "seo": {
+    "title": "Abdullah Light House | Premium Chandeliers & Home Lighting",
+    "metaDescription": "Abdullah Light House in Bahawalpur — premium chandeliers, fancy décor lights & home lighting. Chiragh Alam Market near Eid Gah Chowk. Quality, fair prices, installation help. Call or WhatsApp.",
+    "keywords": [
+      "chandeliers",
+      "home lighting",
+      "fancy lights",
+      "décor lights",
+      "luxury chandeliers",
+      "ceiling lights Pakistan",
+      "lighting store Bahawalpur",
+      "Abdullah Light House"
+    ],
+    "ogImage": "/images/og-image.jpg",
+    "twitterCard": "summary_large_image"
+  },
+  "contact": {
+    "phone": "+92 301 7715740",
+    "email": "abdullahlighthouse1@gmail.com",
+    "address": "Eid Gah Chowk, near Shikarpuri Gate, Chiragh Alam Market, Bahawalpur, 63100, Pakistan",
+    "mapUrl": "https://www.google.com/maps/place/Abdullah+Light+House/@29.3941708,71.6684014,17z",
+    "mapEmbedSrc": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15426.477102680958!2d71.65411476307135!3d29.40599437455567!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x393b97ff5e3084a9%3A0xd85398e51955367f!2sAbdullah%20Light%20House!5e0!3m2!1sen!2s!4v1776723170868!5m2!1sen!2s",
+    "whatsapp": "https://wa.me/923017715740",
+    "hours": "Mon–Sun: 9am – 8pm"
+  },
+  "social": {
+    "facebook": "",
+    "instagram": "",
+    "whatsapp": "https://wa.me/923017715740",
+    "tiktok": "https://www.tiktok.com/@abdullahlighthousebwp"
+  },
+  "hero": {
+    "headline": "Where Chandeliers & Ceiling Lights Take Centre Stage",
+    "subheadline": "Walk our showroom for crystal tiers, brass pendants, and statement chandeliers — curated for drawing rooms, dining halls, and every space that deserves a glow.",
+    "ctaPrimary": {
+      "label": "Browse Chandeliers",
+      "href": "#products"
+    },
+    "ctaSecondary": {
+      "label": "Lighting Gallery",
+      "href": "#gallery"
+    },
+    "badge": "Lighting store · Chiragh Alam Market, Bahawalpur"
+  },
+  "featuresSection": {
+    "heading": "Your Chandelier & Lighting Gallery, Under One Roof"
+  },
+  "features": [
+    {
+      "icon": "Sparkles",
+      "title": "Luxury Designs",
+      "description": "Handpicked chandeliers and décor accents — see pieces lit in our Bahawalpur showroom and compare finishes before you decide."
+    },
+    {
+      "icon": "BadgeCheck",
+      "title": "Quality Guaranteed",
+      "description": "We care about weight, wiring safety, and lasting finish — fixtures are checked so what you take home matches what you saw on the floor."
+    },
+    {
+      "icon": "Tag",
+      "title": "Affordable Prices",
+      "description": "Premium looks without inflated tags — fair everyday pricing on chandeliers, wall lights, and home lighting."
+    },
+    {
+      "icon": "RotateCcw",
+      "title": "Easy Returns",
+      "description": "Straightforward return and exchange options when something isn’t the right fit — ask in store for details."
+    }
+  ],
+  "about": {
+    "kicker": "About our gallery",
+    "heading": "A Showroom Built on Craft, Not Just Catalogue Pages",
+    "subheading": "We're not a generic electronics aisle — we're a lighting gallery run by people who live and breathe chandeliers, pendants, and ceiling design.",
+    "story": [
+      "Abdullah Light House is a family-run lighting store at Eid Gah Chowk, near Shikarpuri Gate in Chiragh Alam Market, Bahawalpur. We focus on premium chandeliers, fancy décor lights, and stylish home lighting — from modern pieces to luxury statement tiers.",
+      "We offer quality products at fair prices with trusted local service and installation support. Visit the showroom to see crystal, brass, and ceiling classics lit the way they’ll look in your home — and get honest guidance on scale, finish, and safe mounting."
+    ],
+    "ownersTitle": "Meet the family behind the gallery",
+    "owners": [
+      {
+        "name": "Muhammad Fahad Ismail",
+        "role": "Owner & Lighting Curator",
+        "bio": "Sources chandeliers and ceiling collections, trains the team on safe mounting and scale for Pakistani homes — from compact flats to double-height entrances.",
+        "image": "/images/team/fahad.jpg",
+        "phone": "0301 7715740"
+      },
+      {
+        "name": "Umar Gul",
+        "role": "Sales Manager",
+        "bio": "Walks clients through live displays, custom orders, and after-sales care — making sure the piece you fall in love with fits your space and budget.",
+        "phone": "0306 8485248"
+      }
+    ],
+    "showroomNote": "Visit us at Eid Gah Chowk, Chiragh Alam Market — see our collection in person and ask about installation."
+  },
+  "featuredProducts": {
+    "heading": "Chandeliers & fixtures from our floor",
+    "subtitle": "Crystal tiers, brass statements, and ceiling classics — the same pieces we display in our Bahawalpur showroom.",
+    "enquireButtonLabel": "Enquire on WhatsApp",
+    "filterAllLabel": "All",
+    "enquireMessagePrefix": "Hi, I'm interested in:"
+  },
+  "products": [
+    {
+      "id": 1,
+      "name": "Heritage Mare & Foal Sculpture",
+      "category": "Décor & sculpture",
+      "badge": "",
+      "image": "/images/gallery/product-1.jpeg",
+      "description": "Black and gold sculptural mare-and-foal duo — striking accent for consoles, shelves, or reception corners."
+    },
+    {
+      "id": 2,
+      "name": "Auric Rearing Stallion Figurine",
+      "category": "Décor & sculpture",
+      "badge": "",
+      "image": "/images/gallery/product-2.jpeg",
+      "description": "Metallic gold rearing stallion on a sculpted rocky base — bold statement for luxury interiors."
+    },
+    {
+      "id": 3,
+      "name": "Royal Horse & Lion Table Sculpture",
+      "category": "Décor & sculpture",
+      "badge": "",
+      "image": "/images/gallery/product-3.jpeg",
+      "description": "Matte black rearing horse paired with a gold lion — dramatic table-top display piece."
+    },
+    {
+      "id": 4,
+      "name": "Artemis Pouncing Lion Statue",
+      "category": "Décor & sculpture",
+      "badge": "",
+      "image": "/images/gallery/product-4.jpeg",
+      "description": "Antique-finish gold lion in a low pounce, set on a jagged gold rock and black oval base."
+    },
+    {
+      "id": 5,
+      "name": "Twin Steed Portrait Bust",
+      "category": "Décor & sculpture",
+      "badge": "",
+      "image": "/images/gallery/product-5.jpeg",
+      "description": "Two horse heads in soft grey with deep bronze-toned manes — elegant paired bust on a black plinth."
+    },
+    {
+      "id": 6,
+      "name": "Noir Twin Horse Bust",
+      "category": "Décor & sculpture",
+      "badge": "",
+      "image": "/images/gallery/product-6.jpeg",
+      "description": "Matte black twin horse bust with brushed gold mane accents and a solid rectangular base."
+    },
+    {
+      "id": 7,
+      "name": "Ivory Rearing Horse Statue",
+      "category": "Décor & sculpture",
+      "badge": "",
+      "image": "/images/gallery/product-7.jpeg",
+      "description": "Off-white rearing horse with gold mane, tail, and hooves on a textured white rock-style base."
+    },
+    {
+      "id": 8,
+      "name": "Gilded Stag Wall Mount",
+      "category": "Décor & sculpture",
+      "badge": "",
+      "image": "/images/gallery/product-8.jpeg",
+      "description": "Textured gold stag head with multi-point antlers — eye-catching wall trophy for drawing rooms or dens."
+    },
+    {
+      "id": 9,
+      "name": "Serpentine Triple-Globe Pendant",
+      "category": "Pendant light",
+      "badge": "",
+      "image": "/images/gallery/product-9.jpeg",
+      "description": "Curved brass arm with three frosted white glass globes — modern ceiling pendant for dining or foyer."
+    },
+    {
+      "id": 10,
+      "name": "Crystal & Perforated Pendant Feature Wall",
+      "category": "Showroom display",
+      "badge": "",
+      "image": "/images/gallery/product-10.jpeg",
+      "description": "Showroom wall mix: crystal tiers, perforated metal pendants, and sconces — see the full range in our Bahawalpur store."
+    },
+    {
+      "id": 11,
+      "name": "Amberforge Rectangular Chandelier",
+      "category": "Chandelier",
+      "badge": "",
+      "image": "/images/gallery/product-11.jpeg",
+      "description": "Black and brass rectangular frame with amber glass cylinders and warm Edison-style bulbs — industrial-luxe centerpiece."
+    },
+    {
+      "id": 12,
+      "name": "Sweetheart Teddy LED Jar Lamp",
+      "category": "Accent lighting",
+      "badge": "",
+      "image": "/images/gallery/product-12.jpeg",
+      "description": "Gift-style LED cylinder with teddy bear, fairy lights, and romantic accents — whimsical night light or shelf accent."
+    },
+    {
+      "id": 13,
+      "name": "Victorian Filigree Crystal Chandelier",
+      "category": "Chandelier",
+      "badge": "",
+      "image": "/images/gallery/product-13.jpeg",
+      "description": "Gold scrolling arms, crystal teardrops and beads, frosted shades with black filigree bands — classic opulent chandelier."
+    },
+    {
+      "id": 14,
+      "name": "Feather & Laser-Cut Sconce Feature Wall",
+      "category": "Showroom display",
+      "badge": "",
+      "image": "/images/gallery/product-14.jpeg",
+      "description": "Backlit feather sconces plus laser-cut black cylinder wall lights — pattern-play display wall from our showroom."
+    },
+    {
+      "id": 15,
+      "name": "Gold Crystal Chandelier & Sconce Showcase",
+      "category": "Showroom display",
+      "badge": "",
+      "image": "/images/gallery/product-15.jpeg",
+      "description": "Crystal chandeliers, patterned sconces, and table lamps in warm gold — browse combinations in person."
+    },
+    {
+      "id": 16,
+      "name": "Filigree Cylinder Sconce Collection",
+      "category": "Showroom display",
+      "badge": "",
+      "image": "/images/gallery/product-16.jpeg",
+      "description": "Gold sunburst, floral, and geometric perforated sconces alongside feather accents — wall of warm shadow patterns."
+    },
+    {
+      "id": 17,
+      "name": "Architect Staggered Linear Pendant",
+      "category": "Pendant light",
+      "badge": "",
+      "image": "/images/gallery/product-17.jpeg",
+      "description": "Black horizontal bars at staggered heights with crystalline undersides — architectural LED linear pendant."
+    },
+    {
+      "id": 18,
+      "name": "Modern Ring & Motif Wall Collection",
+      "category": "Showroom display",
+      "badge": "",
+      "image": "/images/gallery/product-18.jpeg",
+      "description": "Ring chandeliers, deer and floral motif sconces, infinity LED, and linear accents — contemporary mixed display."
+    },
+    {
+      "id": 19,
+      "name": "Velvet-Rope Amber Cylinder Chandelier",
+      "category": "Chandelier",
+      "badge": "",
+      "image": "/images/gallery/product-19.jpeg",
+      "description": "Brass bar with black cage frames, amber glass cylinders, and gathered gold fabric suspension — luxury industrial chandelier."
+    },
+    {
+      "id": 20,
+      "name": "Olympia Five-Drop Ribbed-Glass Chandelier",
+      "category": "Chandelier",
+      "badge": "",
+      "image": "/images/gallery/product-20.jpeg",
+      "description": "Crystal-trim oval canopy, five staggered teardrop metal necks, and ribbed glass bowls — warm cascade chandelier."
+    },
+    {
+      "id": 21,
+      "name": "Trident Amber Wave Pendant",
+      "category": "Pendant light",
+      "badge": "",
+      "image": "/images/gallery/product-21.jpeg",
+      "description": "Wave-profile brass arm carrying three amber glass globes — contemporary triple pendant for living spaces."
+    },
+    {
+      "id": 22,
+      "name": "Midnight Etched Sconce & Pendant Gallery",
+      "category": "Showroom display",
+      "badge": "",
+      "image": "/images/gallery/product-22.jpeg",
+      "description": "Laser-cut black sconces, mosaic globes, moon pendants, and crystal chandeliers — aisle-style gallery display."
+    },
+    {
+      "id": 23,
+      "name": "Spiral LED & Brass Sconce Display",
+      "category": "Showroom display",
+      "badge": "",
+      "image": "/images/gallery/product-23.jpeg",
+      "description": "DNA spiral LEDs, ribbon curves, amber globes, and gooseneck task lamps — modern brass-forward feature wall."
+    },
+    {
+      "id": 24,
+      "name": "Melody & Geometry LED Wall Board",
+      "category": "Showroom display",
+      "badge": "",
+      "image": "/images/gallery/product-24.jpeg",
+      "description": "Treble clef, spirals, diamond frames, halo rings, bird and cloud silhouettes — artistic LED sconce board."
+    },
+    {
+      "id": 25,
+      "name": "Heritage Amber Cage Chandelier",
+      "category": "Chandelier",
+      "badge": "",
+      "image": "/images/gallery/product-25.jpeg",
+      "description": "Open black rectangular frames, brass crossbar, amber cylinders, and fabric-wrapped suspension — heritage industrial chandelier."
+    }
+  ],
+  "testimonialsSection": {
+    "heading": "Loved by Our Customers",
+    "subheading": "Five stars on Google — real reviews from shoppers who visited our Bahawalpur showroom."
+  },
+  "testimonials": [
+    {
+      "name": "Nouman Fida",
+      "location": "Google review",
+      "rating": 5,
+      "text": "Nice collection with reasonable price, I like it very much."
+    },
+    {
+      "name": "Dark Rider",
+      "location": "Google review",
+      "rating": 5,
+      "text": "Good quality with bulk of variety! I highly recommend this store."
+    },
+    {
+      "name": "Zain ul Abideen",
+      "location": "Google review",
+      "rating": 5,
+      "text": "I bought chandeliers and décor lights from this shop and they were really good. The prices were fair and the quality was nice. I’m happy with my purchase. Highly recommended!"
+    }
+  ],
+  "whyChooseUs": {
+    "heading": "Why Hundreds of Homes Trust Us",
+    "stats": [
+      {
+        "value": "500+",
+        "label": "Happy Customers"
+      },
+      {
+        "value": "200+",
+        "label": "Products in Store"
+      },
+      {
+        "value": "5+",
+        "label": "Years of Experience"
+      },
+      {
+        "value": "100%",
+        "label": "Quality Assured"
+      }
+    ],
+    "points": [
+      {
+        "icon": "Shield",
+        "title": "Certified quality",
+        "description": "Every fixture is inspected so finish, wiring, and build meet our standards."
+      },
+      {
+        "icon": "Users",
+        "title": "Personal consultation",
+        "description": "We match scale, ceiling height, and style so your lighting fits perfectly."
+      },
+      {
+        "icon": "Clock",
+        "title": "Dependable timelines",
+        "description": "Clear lead times for orders, installs, and after-sales support."
+      }
+    ]
+  },
+  "gallery": {
+    "heading": "From our chandelier floor to your ceiling",
+    "subheading": "Crystal, brass, and statement tiers — photographed here as they shine in our Bahawalpur showroom.",
+    "images": [
+      {
+        "src": "/images/gallery/product-26.jpeg",
+        "alt": "Amber Crescent Trio Pendant — three amber globes on a wave-profile brass arm. Abdullah Light House, Bahawalpur."
+      },
+      {
+        "src": "/images/gallery/product-27.jpeg",
+        "alt": "Botanical Glass & Crystal Sconce Row — patterned glass, crystal lattice, and fabric shades on display. Abdullah Light House, Bahawalpur."
+      },
+      {
+        "src": "/images/gallery/product-28.jpeg",
+        "alt": "Imperial Crystal & Accent Sconce Board — tiered crystal, twin amber cylinders, cloud LED, golden bird sconce. Abdullah Light House, Bahawalpur."
+      },
+      {
+        "src": "/images/gallery/product-29.jpeg",
+        "alt": "Halo LED Rings & Crystal Chandelier Wall — interlocking ring pendants, crystal tiers, and table lamps. Abdullah Light House, Bahawalpur."
+      },
+      {
+        "src": "/images/gallery/product-30.jpeg",
+        "alt": "Triumph Crystal Sphere Candelabra — gold scroll frame with three crystal-encrusted spheres. Abdullah Light House, Bahawalpur."
+      },
+      {
+        "src": "/images/gallery/product-31.jpeg",
+        "alt": "Amberglass Framed Chandelier — rectangular black frame, amber cylinders, fabric-wrapped chains; bird and spiral sconces nearby. Abdullah Light House, Bahawalpur."
+      },
+      {
+        "src": "/images/gallery/product-32.jpeg",
+        "alt": "Stellar Five-Globe Cascade Chandelier — crystal-trim oval canopy, staggered ribbed glass drops, patterned sconces behind. Abdullah Light House, Bahawalpur."
+      },
+      {
+        "src": "/images/gallery/product-33.jpeg",
+        "alt": "Vela Frosted Triple-Globe Pendant — brass S-curve with three frosted white spheres. Abdullah Light House, Bahawalpur."
+      },
+      {
+        "src": "/images/gallery/product-34.jpeg",
+        "alt": "Shadowplay Laser-Cut Sconce Collection — matte black perforated cylinders, industrial pendants, and drum shades. Abdullah Light House, Bahawalpur."
+      },
+      {
+        "src": "/images/gallery/product-35.jpeg",
+        "alt": "Grand Tier Crystal & Whimsical LED Wall — large crystal chandeliers, cloud and bird sconces, ornate glass cylinders. Abdullah Light House, Bahawalpur."
+      },
+      {
+        "src": "/images/gallery/product-36.jpeg",
+        "alt": "Plume & Prism Feature Wall — backlit feather sconces, laser-cut cylinders, crystal globe pendants. Abdullah Light House, Bahawalpur."
+      },
+      {
+        "src": "/images/gallery/product-37.jpeg",
+        "alt": "Heritage Glass & Crystal Sconce Panel — swirl and floral glass, crystal bead shades, matte black etched sconces. Abdullah Light House, Bahawalpur."
+      },
+      {
+        "src": "/images/gallery/product-38.jpeg",
+        "alt": "Artisan LED Silhouette Sconce Set — treble clef, spirals, geometric frames, bird and cloud lights. Abdullah Light House, Bahawalpur."
+      },
+      {
+        "src": "/images/gallery/product-39.jpeg",
+        "alt": "Luxe Spiral Sconce & Task Lamp Display — ribbon spirals, amber globe sconce, coloured gooseneck desk lamps. Abdullah Light House, Bahawalpur."
+      },
+      {
+        "src": "/images/gallery/product-40.jpeg",
+        "alt": "Monarch Crystal & Architectural Sconce Wall — crystal prism chandelier, perforated pendants, RGB beam sconces, drum table lamps. Abdullah Light House, Bahawalpur."
+      },
+      {
+        "src": "/images/gallery/product-41.jpeg",
+        "alt": "Aurelian Chandelier & Lamp Showcase — crystal cascades, patterned sconces, and classic table lamps. Abdullah Light House, Bahawalpur."
+      },
+      {
+        "src": "/images/gallery/product-42.jpeg",
+        "alt": "Signature Chandelier & Lamp Gallery — wide showroom wall of chandeliers, sconces, and shelf lamps. Abdullah Light House, Bahawalpur."
+      },
+      {
+        "src": "/images/gallery/product-43.jpeg",
+        "alt": "Mosaic Moon & Etched Sconce Aisle — mosaic globes, crescent moon pendant, laser-cut black sconces, crystal chandeliers. Abdullah Light House, Bahawalpur."
+      },
+      {
+        "src": "/images/gallery/product-44.jpeg",
+        "alt": "Halo Rings & Stag Motif Collection — interlocking LED rings, gold mesh crystal pendant, deer silhouette sconces, infinity LED. Abdullah Light House, Bahawalpur."
+      },
+      {
+        "src": "/images/gallery/product-45.jpeg",
+        "alt": "Midnight Lattice Sconce & Pendant Showcase — dense wall of laser-cut black sconces, mosaics, and crystal chandeliers. Abdullah Light House, Bahawalpur."
+      }
+    ]
+  },
+  "cta": {
+    "heading": "Ready to Transform Your Space?",
+    "subheading": "Visit our store or reach out on WhatsApp — we'll help you find the perfect light.",
+    "primaryBtn": {
+      "label": "WhatsApp Us",
+      "href": "https://wa.me/923017715740"
+    },
+    "secondaryBtn": {
+      "label": "Call Now",
+      "href": "tel:+923017715740"
+    }
+  },
+  "footer": {
+    "tagline": "Chandeliers & home lighting from our Bahawalpur showroom — Chiragh Alam Market, near Eid Gah Chowk.",
+    "quickLinksTitle": "Quick links",
+    "contactTitle": "Contact",
+    "links": [
+      {
+        "label": "Home",
+        "href": "#hero"
+      },
+      {
+        "label": "About",
+        "href": "#about"
+      },
+      {
+        "label": "Chandeliers",
+        "href": "#products"
+      },
+      {
+        "label": "Gallery",
+        "href": "#gallery"
+      },
+      {
+        "label": "Contact",
+        "href": "#contact"
+      }
+    ],
+    "copyright": "© 2026 Abdullah Light House. All rights reserved.",
+    "madeIn": "Made with ❤️ in Pakistan"
+  }
+}
