@@ -42,7 +42,7 @@ export function Testimonials() {
           <div className="section-rule-muted" aria-hidden />
         </div>
 
-        <ul className="mt-16 flex snap-x snap-mandatory gap-6 overflow-x-auto pb-2 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible">
+        <ul className="mt-16 flex snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain pb-2 [-webkit-overflow-scrolling:touch] md:grid md:grid-cols-3 md:gap-8 md:overflow-visible">
           {testimonials.map((t) => (
             <li
               key={t.name}

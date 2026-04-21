@@ -19,7 +19,7 @@ html {
 
 @layer base {
   body {
-    @apply text-fg antialiased font-sans;
+    @apply text-fg antialiased font-sans overflow-x-clip;
     background-color: var(--color-page);
     background-image:
       radial-gradient(

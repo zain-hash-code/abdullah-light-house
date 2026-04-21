@@ -31,7 +31,7 @@ export function About() {
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="section-intro max-w-3xl">
-          <p className="chandelier-ornament mb-4 text-sm font-medium tracking-[0.25em]">
+          <p className="chandelier-ornament mb-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm font-medium tracking-[0.25em]">
             <span aria-hidden>✦</span>
             <span className="h-px w-12 bg-gradient-to-r from-transparent to-primary/40" />
             <span className="font-sans uppercase text-muted">{about.kicker}</span>

@@ -57,7 +57,7 @@ export function ProductFilterClient({
   return (
     <div>
       <div
-        className="mt-12 flex flex-wrap justify-center gap-2 sm:gap-2.5"
+        className="mt-12 -mx-1 flex snap-x snap-mandatory flex-nowrap justify-start gap-2 overflow-x-auto overflow-y-hidden overscroll-x-contain px-1 pb-1 [-ms-overflow-style:none] [scrollbar-width:none] sm:flex-wrap sm:justify-center sm:gap-2.5 sm:overflow-visible sm:pb-0 [&::-webkit-scrollbar]:hidden"
         role="tablist"
         aria-label="Product categories"
       >
@@ -69,7 +69,7 @@ export function ProductFilterClient({
               type="button"
               role="tab"
               aria-selected={selected}
-              className={`rounded-full border px-4 py-2 text-sm font-semibold transition-all duration-300 ease-smooth focus-visible:outline-none ${
+              className={`shrink-0 snap-center rounded-full border px-4 py-2 text-sm font-semibold transition-all duration-300 ease-smooth focus-visible:outline-none touch-manipulation ${
                 selected
                   ? "border-primary/30 bg-primary-soft text-primary shadow-card ring-2 ring-primary/15"
                   : "border-line bg-surface text-muted shadow-sm hover:border-primary/25 hover:text-fg"

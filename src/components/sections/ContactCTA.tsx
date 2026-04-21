@@ -51,14 +51,16 @@ export function ContactCTA() {
             <Mail className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
             <a
               href={`mailto:${contact.email}`}
-              className="font-semibold text-fg transition hover:text-primary hover:underline"
+              className="min-w-0 break-all font-semibold text-fg transition hover:text-primary hover:underline sm:break-words"
             >
               {contact.email}
             </a>
           </li>
           <li className="flex items-start gap-3 rounded-2xl border border-line/90 bg-surface/95 px-4 py-4 shadow-card backdrop-blur-sm transition hover:border-primary/20 hover:shadow-card-hover sm:col-span-2">
             <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
-            <span className="font-medium leading-relaxed text-fg">{contact.address}</span>
+            <span className="min-w-0 break-words font-medium leading-relaxed text-fg">
+              {contact.address}
+            </span>
           </li>
           <li className="flex items-start gap-3 rounded-2xl border border-line/90 bg-surface/95 px-4 py-4 shadow-card backdrop-blur-sm transition hover:border-primary/20 hover:shadow-card-hover sm:col-span-2">
             <Clock className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />

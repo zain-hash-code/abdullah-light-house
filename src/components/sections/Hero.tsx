@@ -32,7 +32,7 @@ export function Hero() {
 
         <h1
           id="hero-heading"
-          className="font-heading text-4xl font-semibold leading-[1.08] tracking-tight text-fg sm:text-5xl md:text-6xl md:leading-[1.06] lg:text-7xl"
+          className="break-words font-heading text-4xl font-semibold leading-[1.08] tracking-tight text-fg sm:text-5xl md:text-6xl md:leading-[1.06] lg:text-7xl"
         >
           {words.map((word, i) => (
             <span

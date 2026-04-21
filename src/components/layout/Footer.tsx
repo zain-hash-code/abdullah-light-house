@@ -57,14 +57,17 @@ export function Footer() {
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
                 <a
                   href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}
-                  className="font-medium transition hover:text-primary"
+                  className="min-w-0 break-words font-medium transition hover:text-primary"
                 >
                   {contact.phone}
                 </a>
               </li>
               <li className="flex gap-2">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
-                <a href={`mailto:${contact.email}`} className="font-medium transition hover:text-primary">
+                <a
+                  href={`mailto:${contact.email}`}
+                  className="min-w-0 break-all font-medium transition hover:text-primary sm:break-words"
+                >
                   {contact.email}
                 </a>
               </li>

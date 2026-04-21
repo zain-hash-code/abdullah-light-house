@@ -43,17 +43,22 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-[background-color,box-shadow,border-color] duration-300 ease-smooth ${navClass}`}
+      className={`sticky top-0 z-50 pt-[env(safe-area-inset-top,0px)] transition-[background-color,box-shadow,border-color] duration-300 ease-smooth ${navClass}`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
+      {/* Toolbar stays above the mobile overlay so the menu toggle stays tappable */}
+      <div
+        className={`relative mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3.5 sm:gap-4 sm:px-6 lg:px-8 ${
+          open ? "z-[100]" : "z-10"
+        }`}
+      >
         <Link
           href="#hero"
-          className="group flex flex-col focus-visible:outline-none"
+          className="group flex min-w-0 max-md:flex-1 flex-col focus-visible:outline-none"
         >
-          <span className="font-heading text-lg font-semibold tracking-tight text-fg transition group-hover:text-primary sm:text-xl">
+          <span className="truncate font-heading text-base font-semibold tracking-tight text-fg transition group-hover:text-primary sm:text-lg md:text-xl">
             ✦ {site.name}
           </span>
-          <span className="hidden text-xs font-medium text-muted sm:block">
+          <span className="hidden truncate text-xs font-medium text-muted sm:block">
             {site.tagline}
           </span>
         </Link>
@@ -89,7 +94,7 @@ export function Navbar() {
 
         <button
           type="button"
-          className="inline-flex rounded-lg p-2 text-fg transition hover:bg-primary-soft md:hidden"
+          className="inline-flex h-11 min-h-[44px] w-11 min-w-[44px] shrink-0 touch-manipulation items-center justify-center rounded-lg text-fg transition hover:bg-primary-soft md:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -108,23 +113,24 @@ export function Navbar() {
         role="dialog"
         aria-modal="true"
         aria-label="Mobile navigation"
-        className={`fixed inset-0 z-40 md:hidden ${open ? "pointer-events-auto" : "pointer-events-none"}`}
+        className={`fixed inset-0 z-[90] md:hidden ${open ? "pointer-events-auto" : "pointer-events-none"}`}
       >
         <button
           type="button"
           aria-label="Close menu overlay"
-          className={`absolute inset-0 bg-fg/20 backdrop-blur-[2px] transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`}
+          tabIndex={open ? 0 : -1}
+          className={`absolute inset-0 bg-fg/25 backdrop-blur-[2px] transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`}
           onClick={closeMenu}
         />
         <div
-          className={`absolute right-0 top-0 flex h-full w-[min(100%,20rem)] flex-col border-l border-line bg-surface p-6 pt-20 shadow-card-hover transition-transform duration-300 ease-smooth ${open ? "translate-x-0" : "translate-x-full"}`}
+          className={`absolute right-0 top-0 flex max-h-[100dvh] w-[min(100vw-1rem,20rem)] flex-col overflow-y-auto overscroll-contain border-l border-line bg-surface p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(5rem,calc(env(safe-area-inset-top,0px)+3.75rem))] shadow-card-hover transition-transform duration-300 ease-smooth touch-pan-y ${open ? "translate-x-0" : "translate-x-full"}`}
         >
           <nav className="flex flex-col gap-1" aria-label="Mobile primary">
             {footer.links.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="rounded-lg px-3 py-2.5 text-base font-medium text-fg transition hover:bg-secondary hover:text-primary"
+                className="rounded-lg px-3 py-3 text-base font-medium text-fg transition hover:bg-secondary hover:text-primary active:bg-secondary/80"
                 onClick={closeMenu}
               >
                 {link.label}
@@ -133,10 +139,10 @@ export function Navbar() {
           </nav>
           <a
             href={social.whatsapp}
-            className="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-stone-950 shadow-glow transition hover:bg-primary-hover"
+            className="mt-8 inline-flex min-h-[44px] touch-manipulation items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-stone-950 shadow-glow transition hover:bg-primary-hover"
             onClick={closeMenu}
           >
-            <MessageCircle className="h-4 w-4" aria-hidden />
+            <MessageCircle className="h-4 w-4 shrink-0" aria-hidden />
             {whatsappLabel}
           </a>
         </div>
