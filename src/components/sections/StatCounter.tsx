@@ -43,7 +43,6 @@ export function StatCounter({ stat }: { stat: Stat }) {
     const p = parseValue(stat.value);
     if (p.kind !== "numeric") return;
 
-    // Respect reduced motion preferences
     if (
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -60,7 +59,7 @@ export function StatCounter({ stat }: { stat: Stat }) {
       ([entry]) => {
         if (!entry?.isIntersecting || started.current) return;
         started.current = true;
-        const duration = 1200;
+        const duration = 1400;
         const start = performance.now();
 
         const tick = (now: number) => {
@@ -79,13 +78,21 @@ export function StatCounter({ stat }: { stat: Stat }) {
   }, [stat.value]);
 
   return (
-    <div ref={ref} className="text-center">
-      <p className="font-heading text-4xl text-primary sm:text-5xl">
+    <div
+      ref={ref}
+      className="glass-card group relative flex flex-col items-center justify-center p-8 text-center transition-all duration-300 hover:border-primary/40 hover:shadow-card-hover"
+    >
+      {/* Decorative Corner Glow */}
+      <span className="absolute -right-2 -top-2 h-8 w-8 rounded-full bg-primary/10 blur-md group-hover:bg-primary/25 transition duration-300" />
+
+      <p className="font-heading text-4xl font-bold tracking-tight text-primary sm:text-5xl lg:text-6xl drop-shadow-sm">
         {parsed.kind === "numeric"
           ? `${display}${parsed.suffix}`
           : parsed.display}
       </p>
-      <p className="mt-2 text-sm text-muted">{stat.label}</p>
+      <p className="mt-3 text-sm font-semibold tracking-wide text-fg/85">
+        {stat.label}
+      </p>
     </div>
   );
 }

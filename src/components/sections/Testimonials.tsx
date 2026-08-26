@@ -1,6 +1,9 @@
 // Section: Testimonials
-import { Star } from "lucide-react";
+"use client";
+
+import { Star, CheckCircle, Quote } from "lucide-react";
 import { siteConfig } from "@/lib/metadata";
+import { Card3DTilt } from "../3d/Card3DTilt";
 
 function initials(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -26,8 +29,9 @@ export function Testimonials() {
       aria-labelledby="testimonials-heading"
       className="relative scroll-mt-20 overflow-hidden border-t border-line/80 bg-surface py-20 sm:scroll-mt-24 sm:py-28"
     >
+      {/* Decorative ambient quote glyph */}
       <span
-        className="pointer-events-none absolute -left-4 top-6 font-heading text-[11rem] font-semibold leading-none text-primary/[0.06] sm:text-[15rem]"
+        className="pointer-events-none absolute -left-4 top-8 font-heading text-[12rem] font-semibold leading-none text-primary/[0.05] sm:text-[18rem]"
         aria-hidden
       >
         “
@@ -35,6 +39,11 @@ export function Testimonials() {
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="section-intro">
+          <p className="chandelier-ornament mb-3 flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+            <span aria-hidden>✦</span>
+            Verified Customer Reviews
+            <span aria-hidden>✦</span>
+          </p>
           <h2 id="testimonials-heading" className="section-title">
             {testimonialsSection.heading}
           </h2>
@@ -42,39 +51,63 @@ export function Testimonials() {
           <div className="section-rule-muted" aria-hidden />
         </div>
 
-        <ul className="mt-16 flex snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain pb-2 [-webkit-overflow-scrolling:touch] md:grid md:grid-cols-3 md:gap-8 md:overflow-visible">
+        <ul className="mt-16 grid gap-8 md:grid-cols-3">
           {testimonials.map((t) => (
-            <li
-              key={t.name}
-              className="min-w-[min(100%,20rem)] shrink-0 snap-center md:min-w-0"
-            >
-              <article className="glass-card relative flex h-full flex-col gap-4 p-6 transition hover:border-primary/20 hover:shadow-card-hover">
-                <div className="flex items-center gap-3">
-                  <div
-                    className="flex h-12 w-12 items-center justify-center rounded-full text-sm font-bold text-white shadow-card ring-2 ring-white"
-                    style={{ backgroundColor: hueFromName(t.name) }}
-                  >
-                    {initials(t.name)}
-                  </div>
+            <li key={t.name}>
+              <Card3DTilt maxTilt={8} scale={1.02} className="h-full">
+                <article className="glass-card relative flex h-full flex-col justify-between gap-5 p-7 transition hover:border-primary/35 hover:shadow-card-hover">
                   <div>
-                    <p className="font-semibold text-fg">{t.name}</p>
-                    <p className="text-xs text-muted">{t.location}</p>
+                    {/* Top Reviewer Info & Google Badge */}
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <div
+                          className="flex h-12 w-12 items-center justify-center rounded-full text-sm font-bold text-white shadow-md ring-2 ring-surface"
+                          style={{ backgroundColor: hueFromName(t.name) }}
+                        >
+                          {initials(t.name)}
+                        </div>
+                        <div>
+                          <p className="font-bold text-fg">{t.name}</p>
+                          <div className="flex items-center gap-1 text-[11px] text-muted">
+                            <CheckCircle className="h-3 w-3 text-emerald-600" />
+                            <span>{t.location}</span>
+                          </div>
+                        </div>
+                      </div>
+                      <Quote className="h-6 w-6 text-primary/30" />
+                    </div>
+
+                    {/* Star Rating */}
+                    <div
+                      className="mt-4 flex items-center gap-1"
+                      role="img"
+                      aria-label={`${t.rating} out of 5 stars`}
+                    >
+                      {Array.from({ length: 5 }).map((_, i) => (
+                        <Star
+                          key={`${t.name}-star-${i}`}
+                          className={`h-4 w-4 ${
+                            i < t.rating
+                              ? "fill-amber-400 text-amber-400"
+                              : "text-line"
+                          }`}
+                          aria-hidden
+                        />
+                      ))}
+                      <span className="sr-only">{t.rating} out of 5 stars</span>
+                    </div>
+
+                    {/* Review Text */}
+                    <p className="mt-4 text-sm leading-relaxed text-fg/80">
+                      “{t.text}”
+                    </p>
                   </div>
-                </div>
-                <div className="flex items-center gap-0.5" role="img" aria-label={`${t.rating} out of 5 stars`}>
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star
-                      key={`${t.name}-star-${i}`}
-                      className={`h-4 w-4 ${i < t.rating ? "fill-primary text-primary" : "text-line"}`}
-                      aria-hidden
-                    />
-                  ))}
-                  <span className="sr-only">{t.rating} out of 5 stars</span>
-                </div>
-                <p className="text-sm leading-relaxed text-muted">
-                  “{t.text}”
-                </p>
-              </article>
+
+                  <div className="border-t border-line/60 pt-3 text-[11px] font-semibold text-primary">
+                    ★ Verified Showroom Shopper
+                  </div>
+                </article>
+              </Card3DTilt>
             </li>
           ))}
         </ul>

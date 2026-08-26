@@ -1,7 +1,10 @@
 // Section: About
-import { Phone, UserRound } from "lucide-react";
+"use client";
+
+import { Phone, UserRound, Sparkles, MapPin, CheckCircle } from "lucide-react";
 import Image from "next/image";
 import { siteConfig } from "@/lib/metadata";
+import { Card3DTilt } from "../3d/Card3DTilt";
 
 /** Pakistani mobile shown as 03xx… → tel:+923xx… */
 function pkPhoneHref(display: string): string {
@@ -18,14 +21,15 @@ export function About() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="relative scroll-mt-20 border-t border-line/80 py-20 sm:scroll-mt-24 sm:py-28"
+      className="relative scroll-mt-20 border-t border-line/80 py-20 sm:scroll-mt-24 sm:py-28 overflow-hidden"
     >
+      {/* Background ambient lighting halo */}
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent"
         aria-hidden
       />
       <div
-        className="absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_50%_0%,rgba(201,168,76,0.06),transparent_65%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_50%_at_50%_0%,rgba(201,168,76,0.08),transparent_65%)]"
         aria-hidden
       />
 
@@ -34,7 +38,7 @@ export function About() {
           <p className="chandelier-ornament mb-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm font-medium tracking-[0.25em]">
             <span aria-hidden>✦</span>
             <span className="h-px w-12 bg-gradient-to-r from-transparent to-primary/40" />
-            <span className="font-sans uppercase text-muted">{about.kicker}</span>
+            <span className="font-sans uppercase text-muted text-xs font-semibold">{about.kicker}</span>
             <span className="h-px w-12 bg-gradient-to-l from-transparent to-primary/40" />
             <span aria-hidden>✦</span>
           </p>
@@ -45,85 +49,113 @@ export function About() {
           <div className="section-rule" aria-hidden />
         </div>
 
-        <div className="mx-auto mt-12 max-w-3xl space-y-5 text-center">
-          {about.story.map((paragraph, i) => (
-            <p
-              key={i}
-              className="text-base leading-relaxed text-fg/90 sm:text-lg"
-            >
-              {paragraph}
-            </p>
-          ))}
+        {/* Narrative Panel */}
+        <div className="mx-auto mt-14 max-w-4xl glass-card p-8 sm:p-10 border-primary/20 bg-surface/90 shadow-card backdrop-blur-md">
+          <div className="space-y-5 text-base leading-relaxed text-fg/90 sm:text-lg">
+            {about.story.map((paragraph, i) => (
+              <p key={i} className="first-letter:text-3xl first-letter:font-heading first-letter:font-bold first-letter:text-primary">
+                {paragraph}
+              </p>
+            ))}
+          </div>
+
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-line/80 pt-6 text-xs text-muted">
+            <div className="flex items-center gap-2 font-medium text-fg">
+              <MapPin className="h-4 w-4 text-primary" />
+              <span>Chiragh Alam Market, near Eid Gah Chowk, Bahawalpur</span>
+            </div>
+            <div className="flex items-center gap-2 font-medium text-primary">
+              <CheckCircle className="h-4 w-4" />
+              <span>Verified Local Business</span>
+            </div>
+          </div>
         </div>
 
-        <div className="mt-16 text-center">
-          <h3 className="font-heading text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
+        {/* Founders / Curators Section */}
+        <div className="mt-20 text-center">
+          <div className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-surface/90 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-primary shadow-sm">
+            <Sparkles className="h-3 w-3" />
+            Leadership & Advisory
+          </div>
+          <h3 className="mt-3 font-heading text-2xl font-semibold tracking-tight text-fg sm:text-3xl lg:text-4xl">
             {about.ownersTitle}
           </h3>
-          <div className="section-rule-muted mx-auto mt-5" aria-hidden />
+          <div className="section-rule-muted mx-auto mt-4" aria-hidden />
         </div>
 
         <ul className="mt-12 grid gap-8 md:grid-cols-2">
           {about.owners.map((owner) => (
             <li key={owner.name}>
-              <article className="glass-card overflow-hidden transition duration-300 hover:border-primary/30 hover:shadow-card-hover">
-                <div className="flex flex-col sm:flex-row">
-                  <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-gradient-to-br from-primary-soft via-secondary to-stone-200/80 sm:aspect-auto sm:h-56 sm:w-44 md:h-64 md:w-52">
-                    {owner.image?.trim() ? (
-                      <Image
-                        src={owner.image}
-                        alt={owner.name}
-                        fill
-                        className="object-cover"
-                        sizes="(max-width: 640px) 100vw, 208px"
-                        loading="lazy"
-                      />
-                    ) : (
-                      <div
-                        className="flex h-full min-h-[12rem] flex-col items-center justify-center gap-2 sm:min-h-56 md:min-h-64"
-                        role="img"
-                        aria-label={`Placeholder portrait for ${owner.name}`}
-                      >
-                        <div className="rounded-full border-2 border-primary/20 bg-surface/90 p-7 text-primary/55 shadow-inner">
-                          <UserRound className="h-14 w-14 sm:h-16 sm:w-16" strokeWidth={1.2} aria-hidden />
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                  <div className="flex flex-1 flex-col justify-center p-6 sm:p-8">
-                    <p className="font-heading text-xl font-semibold text-fg">
-                      {owner.name}
-                    </p>
-                    <p className="mt-1 text-sm font-semibold uppercase tracking-wide text-primary">
-                      {owner.role}
-                    </p>
-                    {owner.phone?.trim() ? (
-                      <p className="mt-3">
-                        <a
-                          href={pkPhoneHref(owner.phone)}
-                          className="inline-flex items-center gap-2 text-sm font-semibold text-fg transition hover:text-primary"
+              <Card3DTilt maxTilt={6} scale={1.02} className="h-full">
+                <article className="glass-card flex h-full flex-col overflow-hidden transition-all duration-300 hover:border-primary/35 hover:shadow-card-hover">
+                  <div className="flex flex-col sm:flex-row h-full">
+                    {/* Portrait Avatar / Photo */}
+                    <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-gradient-to-br from-primary-soft via-secondary to-stone-200/80 sm:aspect-auto sm:h-auto sm:w-48 md:w-56">
+                      {owner.image?.trim() ? (
+                        <Image
+                          src={owner.image}
+                          alt={owner.name}
+                          fill
+                          className="object-cover"
+                          sizes="(max-width: 640px) 100vw, 224px"
+                          loading="lazy"
+                        />
+                      ) : (
+                        <div
+                          className="flex h-full min-h-[14rem] flex-col items-center justify-center gap-3 p-6 sm:min-h-[16rem]"
+                          role="img"
+                          aria-label={`Portrait for ${owner.name}`}
                         >
-                          <Phone className="h-4 w-4 shrink-0 text-primary" aria-hidden />
-                          {owner.phone.trim()}
-                        </a>
-                      </p>
-                    ) : null}
-                    <p className="mt-3 text-sm leading-relaxed text-muted">
-                      {owner.bio}
-                    </p>
+                          <div className="rounded-full border-2 border-primary/30 bg-surface/95 p-7 text-primary shadow-glow transition-transform duration-300 hover:scale-105">
+                            <UserRound className="h-14 w-14 sm:h-16 sm:w-16" strokeWidth={1.2} aria-hidden />
+                          </div>
+                          <span className="rounded-full bg-primary/10 px-3 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-primary">
+                            In-Store Expert
+                          </span>
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Owner Details */}
+                    <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
+                      <div>
+                        <p className="font-heading text-2xl font-bold tracking-tight text-fg">
+                          {owner.name}
+                        </p>
+                        <p className="mt-1 text-xs font-bold uppercase tracking-wider text-primary">
+                          {owner.role}
+                        </p>
+                        <p className="mt-4 text-sm leading-relaxed text-muted">
+                          {owner.bio}
+                        </p>
+                      </div>
+
+                      {owner.phone?.trim() ? (
+                        <div className="mt-6 border-t border-line/70 pt-4">
+                          <a
+                            href={pkPhoneHref(owner.phone)}
+                            className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-surface px-4 py-2 text-xs font-semibold text-fg transition-all duration-200 hover:border-primary hover:bg-primary hover:text-stone-950"
+                          >
+                            <Phone className="h-3.5 w-3.5 text-primary group-hover:text-stone-950" aria-hidden />
+                            Direct Contact: {owner.phone.trim()}
+                          </a>
+                        </div>
+                      ) : null}
+                    </div>
                   </div>
-                </div>
-              </article>
+                </article>
+              </Card3DTilt>
             </li>
           ))}
         </ul>
 
-        <p className="mx-auto mt-14 max-w-2xl text-center font-medium text-fg/85">
-          <span className="text-primary" aria-hidden>
-            ✦{" "}
-          </span>
-          {about.showroomNote}
-        </p>
+        {/* Showroom Visit Note Card */}
+        <div className="mx-auto mt-16 max-w-2xl rounded-2xl border border-primary/25 bg-gradient-to-r from-primary-soft via-surface to-primary-soft p-6 text-center shadow-card">
+          <p className="font-medium text-fg">
+            <span className="text-primary font-bold">✦ </span>
+            {about.showroomNote}
+          </p>
+        </div>
       </div>
     </section>
   );

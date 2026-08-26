@@ -5,6 +5,9 @@ import {
   buildPageMetadata,
   siteConfig,
 } from "@/lib/metadata";
+import { LightingMoodProvider } from "@/components/3d/LightingMoodContext";
+import { ParticleField3D } from "@/components/3d/ParticleField3D";
+import { FloatingActionHub } from "@/components/layout/FloatingActionHub";
 import "./globals.css";
 
 const inter = Inter({
@@ -47,10 +50,14 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen bg-page font-sans text-fg">
-        <a href="#main-content" className="skip-link">
-          {siteConfig.site.skipToMainLabel}
-        </a>
-        {children}
+        <LightingMoodProvider>
+          <a href="#main-content" className="skip-link">
+            {siteConfig.site.skipToMainLabel}
+          </a>
+          <ParticleField3D />
+          {children}
+          <FloatingActionHub />
+        </LightingMoodProvider>
       </body>
     </html>
   );
