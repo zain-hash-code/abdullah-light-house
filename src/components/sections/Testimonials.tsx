@@ -61,7 +61,7 @@ export function Testimonials() {
                     <p className="text-xs text-muted">{t.location}</p>
                   </div>
                 </div>
-                <div className="flex gap-0.5" aria-label={`${t.rating} out of 5 stars`}>
+                <div className="flex items-center gap-0.5" role="img" aria-label={`${t.rating} out of 5 stars`}>
                   {Array.from({ length: 5 }).map((_, i) => (
                     <Star
                       key={`${t.name}-star-${i}`}
@@ -69,6 +69,7 @@ export function Testimonials() {
                       aria-hidden
                     />
                   ))}
+                  <span className="sr-only">{t.rating} out of 5 stars</span>
                 </div>
                 <p className="text-sm leading-relaxed text-muted">
                   “{t.text}”

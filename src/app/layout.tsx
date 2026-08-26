@@ -36,16 +36,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const jsonLd = buildLocalBusinessJsonLd();
+  const lang = siteConfig.site.locale.split("_")[0] || "en";
 
   return (
-    <html lang="en" className={`${inter.variable} ${display.variable}`}>
+    <html lang={lang} className={`${inter.variable} ${display.variable}`}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

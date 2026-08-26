@@ -69,7 +69,7 @@ function parseOpeningHours(hours: string): {
 }
 
 export function buildLocalBusinessJsonLd(): Record<string, unknown> {
-  const { site, contact, seo } = siteConfig;
+  const { site, contact, seo, social } = siteConfig;
   const hours = parseOpeningHours(contact.hours);
   const addressParts = contact.address.split(",").map((s) => s.trim());
   const addressCountry = addressParts[addressParts.length - 1] ?? "Pakistan";
@@ -85,6 +85,13 @@ export function buildLocalBusinessJsonLd(): Record<string, unknown> {
     .filter((p) => p.toLowerCase() !== localityPart.toLowerCase())
     .join(", ");
 
+  const sameAs = [
+    social.facebook,
+    social.instagram,
+    social.tiktok,
+    social.whatsapp,
+  ].filter(Boolean);
+
   const jsonLd: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "LightingStore",
@@ -94,6 +101,8 @@ export function buildLocalBusinessJsonLd(): Record<string, unknown> {
     telephone: contact.phone.replace(/[^\d+]/g, ""),
     email: contact.email,
     image: absoluteUrl(seo.ogImage),
+    priceRange: "$$",
+    ...(sameAs.length > 0 ? { sameAs } : {}),
     address: {
       "@type": "PostalAddress",
       streetAddress: streetAddress || contact.address,

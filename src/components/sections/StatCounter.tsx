@@ -42,6 +42,16 @@ export function StatCounter({ stat }: { stat: Stat }) {
   useEffect(() => {
     const p = parseValue(stat.value);
     if (p.kind !== "numeric") return;
+
+    // Respect reduced motion preferences
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setDisplay(p.target);
+      return;
+    }
+
     const el = ref.current;
     if (!el) return;
     const target = p.target;

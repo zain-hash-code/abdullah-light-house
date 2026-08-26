@@ -113,6 +113,7 @@ export function Navbar() {
         role="dialog"
         aria-modal="true"
         aria-label="Mobile navigation"
+        aria-hidden={!open}
         className={`fixed inset-0 z-[90] md:hidden ${open ? "pointer-events-auto" : "pointer-events-none"}`}
       >
         <button
@@ -123,6 +124,7 @@ export function Navbar() {
           onClick={closeMenu}
         />
         <div
+          tabIndex={-1}
           className={`absolute right-0 top-0 flex max-h-[100dvh] w-[min(100vw-1rem,20rem)] flex-col overflow-y-auto overscroll-contain border-l border-line bg-surface p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(5rem,calc(env(safe-area-inset-top,0px)+3.75rem))] shadow-card-hover transition-transform duration-300 ease-smooth touch-pan-y ${open ? "translate-x-0" : "translate-x-full"}`}
         >
           <nav className="flex flex-col gap-1" aria-label="Mobile primary">
@@ -130,6 +132,7 @@ export function Navbar() {
               <a
                 key={link.href}
                 href={link.href}
+                tabIndex={open ? 0 : -1}
                 className="rounded-lg px-3 py-3 text-base font-medium text-fg transition hover:bg-secondary hover:text-primary active:bg-secondary/80"
                 onClick={closeMenu}
               >
@@ -139,6 +142,9 @@ export function Navbar() {
           </nav>
           <a
             href={social.whatsapp}
+            tabIndex={open ? 0 : -1}
+            target="_blank"
+            rel="noopener noreferrer"
             className="mt-8 inline-flex min-h-[44px] touch-manipulation items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-stone-950 shadow-glow transition hover:bg-primary-hover"
             onClick={closeMenu}
           >

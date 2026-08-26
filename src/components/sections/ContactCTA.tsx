@@ -1,6 +1,5 @@
 // Section: ContactCTA
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
-import Link from "next/link";
 import { siteConfig } from "@/lib/metadata";
 
 export function ContactCTA() {
@@ -32,19 +31,32 @@ export function ContactCTA() {
         <div className="section-rule mx-auto mt-6 max-w-none" aria-hidden />
 
         <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-5">
-          <Link href={cta.primaryBtn.href} className="btn-primary min-w-[12rem]">
+          <a
+            href={cta.primaryBtn.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary min-w-[12rem]"
+          >
             {cta.primaryBtn.label}
-          </Link>
-          <Link href={cta.secondaryBtn.href} className="btn-secondary min-w-[12rem]">
+          </a>
+          <a
+            href={cta.secondaryBtn.href}
+            className="btn-secondary min-w-[12rem]"
+          >
             {cta.secondaryBtn.label}
-          </Link>
+          </a>
         </div>
 
         <ul className="mt-16 grid gap-4 text-left text-sm sm:grid-cols-2">
           <li className="flex items-start gap-3 rounded-2xl border border-line/90 bg-surface/95 px-4 py-4 shadow-card backdrop-blur-sm transition hover:border-primary/20 hover:shadow-card-hover">
             <Phone className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
             <div>
-              <p className="font-semibold text-fg">{contact.phone}</p>
+              <a
+                href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}
+                className="font-semibold text-fg transition hover:text-primary hover:underline"
+              >
+                {contact.phone}
+              </a>
             </div>
           </li>
           <li className="flex items-start gap-3 rounded-2xl border border-line/90 bg-surface/95 px-4 py-4 shadow-card backdrop-blur-sm transition hover:border-primary/20 hover:shadow-card-hover">
