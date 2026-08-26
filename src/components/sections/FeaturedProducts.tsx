@@ -1,9 +1,16 @@
 // Section: FeaturedProducts
 import { siteConfig } from "@/lib/metadata";
+import { getProducts } from "@/lib/contentful";
+import type { Product } from "@/types";
 import { ProductFilterClient } from "./ProductFilterClient";
 
-export function FeaturedProducts() {
-  const { featuredProducts, products, social } = siteConfig;
+export async function FeaturedProducts({
+  initialProducts,
+}: {
+  initialProducts?: Product[];
+} = {}) {
+  const { featuredProducts, social } = siteConfig;
+  const products = initialProducts ?? (await getProducts());
 
   return (
     <section

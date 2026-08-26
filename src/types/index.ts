@@ -55,7 +55,7 @@ export interface Feature {
 }
 
 export interface Product {
-  id: number;
+  id: number | string;
   name: string;
   category: string;
   badge: string;

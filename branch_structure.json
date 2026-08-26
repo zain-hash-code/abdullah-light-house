@@ -1,0 +1,15 @@
+{
+  "default_branch": "main",
+  "branches": [
+    "feat/contentful-integration",
+    "main"
+  ],
+  "parent": {
+    "feat/contentful-integration": "main",
+    "main": null
+  },
+  "order": [
+    "main",
+    "feat/contentful-integration"
+  ]
+}

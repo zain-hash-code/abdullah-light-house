@@ -104,12 +104,42 @@ npm install
 
 ---
 
+## 📦 Contentful CMS Dynamic Products Integration
+
+Products can be uploaded and managed dynamically via [Contentful](https://www.contentful.com/).
+
+### 1. Configure Environment Variables
+Create a `.env.local` file in the project root (see [`.env.example`](file:///.env.example)):
+```env
+CONTENTFUL_SPACE_ID=your_space_id
+CONTENTFUL_ACCESS_TOKEN=your_cda_delivery_token
+CONTENTFUL_ENVIRONMENT=master
+CONTENTFUL_PRODUCT_CONTENT_TYPE=product
+```
+
+### 2. Contentful Content Model Setup
+In your Contentful Space, create a Content Type with ID `product` containing these fields:
+
+| Field Name | Field ID | Field Type | Details |
+| :--- | :--- | :--- | :--- |
+| **Name** | `name` | Short text | Required. Product title. |
+| **Category** | `category` | Short text | e.g. `Chandelier`, `Pendant light`, `Décor & sculpture` |
+| **Description** | `description` | Long text or Short text | Product description / features |
+| **Badge** | `badge` | Short text (Optional) | e.g. `Bestseller`, `New Arrival`, `Luxury`, `Hot Deal` |
+| **Image** | `image` | Media (Asset) | Product photo (optimized via Contentful CDN) |
+| **Display Order**| `order` | Integer (Optional) | Custom sorting order (1, 2, 3...) |
+
+> [!NOTE]
+> If Contentful credentials are not configured, the app **gracefully falls back** to the local curated product list in `src/data/metadata.json`, ensuring zero downtime.
+
+---
+
 ## ⚙️ Customization
 
-To update site information, phone numbers, WhatsApp links, products, or gallery images, edit `src/data/metadata.json`:
+To update static site information, phone numbers, WhatsApp links, or gallery images, edit `src/data/metadata.json`:
 
 1. **Store Details & Contacts**: Update `site` and `contact` fields.
-2. **Products**: Add or modify items under `products`.
+2. **Products Fallback**: Add or modify items under `products`.
 3. **Gallery**: Add items under `gallery.images`.
 4. **Testimonials**: Update customer quotes under `testimonials`.
 
