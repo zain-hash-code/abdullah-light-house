@@ -1,4 +1,4 @@
-// Section: WhyChooseUs (animated stat)
+// Section: WhyChooseUs (Showroom Spec Plaque Stat Counter)
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -59,7 +59,7 @@ export function StatCounter({ stat }: { stat: Stat }) {
       ([entry]) => {
         if (!entry?.isIntersecting || started.current) return;
         started.current = true;
-        const duration = 1400;
+        const duration = 1200;
         const start = performance.now();
 
         const tick = (now: number) => {
@@ -70,7 +70,7 @@ export function StatCounter({ stat }: { stat: Stat }) {
         };
         requestAnimationFrame(tick);
       },
-      { threshold: 0.3 },
+      { threshold: 0.25 },
     );
 
     obs.observe(el);
@@ -80,19 +80,34 @@ export function StatCounter({ stat }: { stat: Stat }) {
   return (
     <div
       ref={ref}
-      className="glass-card group relative flex flex-col items-center justify-center p-8 text-center transition-all duration-300 hover:border-primary/40 hover:shadow-card-hover"
+      className="spec-plate group relative flex flex-col items-center justify-center p-6 text-center transition-all duration-300 hover:border-primary/40 hover:bg-surface/95 hover:shadow-showroom-hover"
     >
-      {/* Decorative Corner Glow */}
-      <span className="absolute -right-2 -top-2 h-8 w-8 rounded-full bg-primary/10 blur-md group-hover:bg-primary/25 transition duration-300" />
+      {/* Corner Fastener Rivets */}
+      <span className="absolute left-2.5 top-2.5 h-1.5 w-1.5 rounded-full border border-primary/40 bg-stone-900" />
+      <span className="absolute right-2.5 top-2.5 h-1.5 w-1.5 rounded-full border border-primary/40 bg-stone-900" />
+      <span className="absolute bottom-2.5 left-2.5 h-1.5 w-1.5 rounded-full border border-primary/40 bg-stone-900" />
+      <span className="absolute bottom-2.5 right-2.5 h-1.5 w-1.5 rounded-full border border-primary/40 bg-stone-900" />
 
-      <p className="font-heading text-4xl font-bold tracking-tight text-primary sm:text-5xl lg:text-6xl drop-shadow-sm">
+      {/* Micro Spec Tag Header */}
+      <div className="mb-2 flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-primary/70">
+        <span>SPEC REGISTER</span>
+      </div>
+
+      {/* Engraved Metallic Counter */}
+      <p className="font-heading text-4xl font-bold tracking-tight text-primary sm:text-5xl lg:text-6xl drop-shadow-sm transition-transform duration-300 group-hover:scale-105">
         {parsed.kind === "numeric"
           ? `${display}${parsed.suffix}`
           : parsed.display}
       </p>
-      <p className="mt-3 text-sm font-semibold tracking-wide text-fg/85">
+
+      {/* Metric Label */}
+      <p className="mt-2 text-xs font-bold uppercase tracking-wider text-fg/90">
         {stat.label}
       </p>
+
+      <span className="mt-2 text-[10px] text-muted/70 font-mono">
+        Bahawalpur Showroom Verified
+      </span>
     </div>
   );
 }

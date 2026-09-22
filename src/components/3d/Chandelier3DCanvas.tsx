@@ -2,8 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
-import { useLightingMood } from "./LightingMoodContext";
-import { Sparkles } from "lucide-react";
+import { useLightingMood, type LightingMood } from "./LightingMoodContext";
 
 export function Chandelier3DCanvas() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -26,9 +25,9 @@ export function Chandelier3DCanvas() {
 
     // Camera
     const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
-    camera.position.set(0, 0.5, 6.2);
+    camera.position.set(0, 0.4, 6.0);
 
-    // Renderer with antialias and alpha
+    // Renderer
     const renderer = new THREE.WebGLRenderer({
       alpha: true,
       antialias: true,
@@ -37,7 +36,7 @@ export function Chandelier3DCanvas() {
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.3;
+    renderer.toneMappingExposure = 1.35;
     container.appendChild(renderer.domElement);
 
     // Chandelier Group
@@ -49,19 +48,19 @@ export function Chandelier3DCanvas() {
 
     const brassMaterial = new THREE.MeshStandardMaterial({
       color: 0xc9a84c,
-      metalness: 0.88,
-      roughness: 0.22,
+      metalness: 0.92,
+      roughness: 0.2,
     });
 
     const crystalMaterial = new THREE.MeshPhysicalMaterial({
       color: 0xffffff,
       metalness: 0.05,
-      roughness: 0.08,
-      transmission: 0.92,
-      thickness: 1.2,
-      ior: 1.65,
+      roughness: 0.05,
+      transmission: 0.95,
+      thickness: 1.4,
+      ior: 1.68,
       transparent: true,
-      opacity: 0.9,
+      opacity: 0.92,
     });
 
     const coreLightMaterial = new THREE.MeshBasicMaterial({
@@ -129,32 +128,30 @@ export function Chandelier3DCanvas() {
     finial.position.y = -1.1;
     chandelierGroup.add(finial);
 
-    const coreLightGeo = new THREE.SphereGeometry(0.18, 16, 16);
+    const coreLightGeo = new THREE.SphereGeometry(0.2, 16, 16);
     const coreLight = new THREE.Mesh(coreLightGeo, coreLightMaterial);
-    coreLight.position.y = 0.1;
+    coreLight.position.y = 0.05;
     chandelierGroup.add(coreLight);
 
     // 4. Sparkling Dust Particles
-    const particleCount = 70;
+    const particleCount = 60;
     const particleGeo = new THREE.BufferGeometry();
     const particlePos = new Float32Array(particleCount * 3);
-    const particleScales = new Float32Array(particleCount);
 
     for (let i = 0; i < particleCount; i++) {
       const theta = Math.random() * Math.PI * 2;
-      const r = 0.5 + Math.random() * 2.2;
-      const y = -1.5 + Math.random() * 3.5;
+      const r = 0.6 + Math.random() * 2.0;
+      const y = -1.4 + Math.random() * 3.2;
       particlePos[i * 3] = Math.cos(theta) * r;
       particlePos[i * 3 + 1] = y;
       particlePos[i * 3 + 2] = Math.sin(theta) * r;
-      particleScales[i] = Math.random();
     }
 
     particleGeo.setAttribute("position", new THREE.BufferAttribute(particlePos, 3));
 
     const particleMat = new THREE.PointsMaterial({
       color: goldColor,
-      size: 0.05,
+      size: 0.045,
       transparent: true,
       opacity: 0.75,
       blending: THREE.AdditiveBlending,
@@ -164,18 +161,18 @@ export function Chandelier3DCanvas() {
     scene.add(particles);
 
     // Lights
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
     scene.add(ambientLight);
 
-    const pointLight = new THREE.PointLight(goldColor, 2.8, 10);
-    pointLight.position.set(0, 0.2, 0);
+    const pointLight = new THREE.PointLight(goldColor, 3.2, 12);
+    pointLight.position.set(0, 0.1, 0);
     scene.add(pointLight);
 
-    const directionalLight1 = new THREE.DirectionalLight(0xffeedd, 1.6);
+    const directionalLight1 = new THREE.DirectionalLight(0xffeedd, 1.8);
     directionalLight1.position.set(4, 5, 4);
     scene.add(directionalLight1);
 
-    const directionalLight2 = new THREE.DirectionalLight(0xddf0ff, 0.9);
+    const directionalLight2 = new THREE.DirectionalLight(0xffffff, 0.8);
     directionalLight2.position.set(-4, -2, -3);
     scene.add(directionalLight2);
 
@@ -189,8 +186,8 @@ export function Chandelier3DCanvas() {
       const rect = container.getBoundingClientRect();
       const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       const y = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
-      targetX = x * 0.45;
-      targetY = y * 0.25;
+      targetX = x * 0.35;
+      targetY = y * 0.2;
     };
 
     container.addEventListener("mousemove", onMouseMove);
@@ -214,21 +211,15 @@ export function Chandelier3DCanvas() {
       currentY += (targetY - currentY) * 0.05;
 
       // Gentle floating & rotation
-      chandelierGroup.rotation.y = elapsedTime * 0.28 + currentX;
-      chandelierGroup.rotation.x = Math.sin(elapsedTime * 0.5) * 0.04 + currentY;
-      chandelierGroup.position.y = Math.sin(elapsedTime * 0.8) * 0.08;
+      chandelierGroup.rotation.y = elapsedTime * 0.22 + currentX;
+      chandelierGroup.rotation.x = Math.sin(elapsedTime * 0.5) * 0.03 + currentY;
+      chandelierGroup.position.y = Math.sin(elapsedTime * 0.8) * 0.06;
 
       // Particle rotation & twinkle
-      particles.rotation.y = -elapsedTime * 0.08;
-      const positions = particleGeo.attributes.position.array as Float32Array;
-      for (let i = 0; i < particleCount; i++) {
-        positions[i * 3 + 1] += Math.sin(elapsedTime * 1.5 + i) * 0.0012;
-      }
-      particleGeo.attributes.position.needsUpdate = true;
+      particles.rotation.y = -elapsedTime * 0.06;
 
       // Crystal prism micro-glint
-      finial.rotation.y = elapsedTime * 0.6;
-      finial.rotation.x = Math.cos(elapsedTime * 0.4) * 0.2;
+      finial.rotation.y = elapsedTime * 0.5;
 
       renderer.render(scene, camera);
     };
@@ -267,63 +258,77 @@ export function Chandelier3DCanvas() {
     };
   }, []);
 
+  const moodButtons: { id: LightingMood; label: string; kelvin: string; dotColor: string }[] = [
+    {
+      id: "luxury-gold",
+      label: "Royal Gold",
+      kelvin: "2700K",
+      dotColor: "bg-amber-400",
+    },
+    {
+      id: "warm-amber",
+      label: "Warm Amber",
+      kelvin: "2200K",
+      dotColor: "bg-amber-600",
+    },
+    {
+      id: "crystal-white",
+      label: "Crystal Day",
+      kelvin: "4000K",
+      dotColor: "bg-yellow-200",
+    },
+  ];
+
   return (
     <div className="relative flex flex-col items-center justify-center">
       {/* 3D Canvas Viewport */}
       <div
         ref={containerRef}
-        className="relative h-[380px] w-full max-w-[480px] cursor-grab active:cursor-grabbing sm:h-[460px] md:h-[520px]"
-        aria-label="Interactive 3D Chandelier Model"
+        className="relative h-[360px] w-full max-w-[460px] cursor-grab active:cursor-grabbing sm:h-[440px] md:h-[500px]"
+        aria-label="Interactive 3D Showroom Chandelier Model"
       />
 
       {/* 3D Interactive Mood / Kelvin Switcher Controller */}
-      <div className="mt-2 flex flex-col items-center gap-3">
-        <div className="flex items-center gap-2 rounded-full border border-primary/25 bg-surface/90 px-3.5 py-1.5 shadow-card backdrop-blur-md">
-          <Sparkles className="h-3.5 w-3.5 text-primary animate-pulse" aria-hidden />
-          <span className="text-xs font-semibold text-fg/90">3D Interactive Chandelier</span>
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 ring-2 ring-emerald-500/20" />
+      <div className="mt-3 flex flex-col items-center gap-2.5">
+        <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
+          <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
+          <span>Interactive Light Temperature</span>
         </div>
 
-        {/* Ambient Mood Switches */}
-        <div className="flex flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-line bg-surface/85 p-1.5 shadow-sm backdrop-blur-md">
-          <button
-            type="button"
-            onClick={() => setMood("luxury-gold")}
-            className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition-all duration-300 ${
-              mood === "luxury-gold"
-                ? "bg-primary text-stone-950 shadow-glow ring-1 ring-primary/40"
-                : "text-muted hover:bg-secondary hover:text-fg"
-            }`}
-          >
-            <span className="h-2 w-2 rounded-full bg-amber-400" />
-            Royal Gold (2700K)
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setMood("warm-amber")}
-            className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition-all duration-300 ${
-              mood === "warm-amber"
-                ? "bg-amber-600 text-white shadow-glow ring-1 ring-amber-500/40"
-                : "text-muted hover:bg-secondary hover:text-fg"
-            }`}
-          >
-            <span className="h-2 w-2 rounded-full bg-amber-600" />
-            Warm Amber (2200K)
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setMood("crystal-white")}
-            className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition-all duration-300 ${
-              mood === "crystal-white"
-                ? "bg-yellow-500 text-stone-950 shadow-glow ring-1 ring-yellow-400/40"
-                : "text-muted hover:bg-secondary hover:text-fg"
-            }`}
-          >
-            <span className="h-2 w-2 rounded-full bg-yellow-300" />
-            Crystal Day (4000K)
-          </button>
+        {/* Studio Kelvin Chips */}
+        <div
+          role="group"
+          aria-label="Color Temperature Mode"
+          className="flex flex-wrap items-center justify-center gap-2 rounded-full border border-line bg-surface/90 p-1.5 shadow-showroom backdrop-blur-md"
+        >
+          {moodButtons.map((btn) => {
+            const isSelected = mood === btn.id;
+            return (
+              <button
+                key={btn.id}
+                type="button"
+                aria-pressed={isSelected}
+                onClick={() => setMood(btn.id)}
+                className={`flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all duration-300 ${
+                  isSelected
+                    ? "bg-primary text-stone-950 shadow-glow font-bold scale-[1.03]"
+                    : "text-muted hover:text-fg hover:bg-white/5"
+                }`}
+              >
+                <span className={`h-2 w-2 rounded-full ${btn.dotColor} ${isSelected ? "ring-2 ring-stone-950/40" : ""}`} />
+                <span>{btn.label}</span>
+                <span
+                  className={`text-[10px] font-mono px-1.5 py-0.2 rounded-full ${
+                    isSelected
+                      ? "bg-stone-950/20 text-stone-950 font-bold"
+                      : "bg-white/5 text-muted"
+                  }`}
+                >
+                  {btn.kelvin}
+                </span>
+              </button>
+            );
+          })}
         </div>
       </div>
     </div>

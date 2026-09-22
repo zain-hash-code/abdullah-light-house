@@ -1,7 +1,7 @@
-// Section: Footer
+// Section: Footer (Dark Showroom Atelier)
 "use client";
 
-import { Facebook, Instagram, Mail, MapPin, MessageCircle, Phone, Sparkles } from "lucide-react";
+import { Facebook, Instagram, Mail, MapPin, MessageCircle, Phone, Flame } from "lucide-react";
 import Link from "next/link";
 import { siteConfig } from "@/lib/metadata";
 
@@ -17,31 +17,33 @@ export function Footer() {
   const { site, contact, social, footer } = siteConfig;
 
   return (
-    <footer className="relative border-t border-line/90 bg-gradient-to-b from-secondary/60 via-secondary to-stone-200/50">
+    <footer className="relative border-t border-line/60 bg-[#080706] pb-24 md:pb-12">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-12 md:grid-cols-3">
           {/* Brand Col */}
           <div>
             <Link
               href="#hero"
-              className="flex items-center gap-2 font-heading text-2xl font-bold tracking-tight text-fg transition hover:text-primary"
+              className="flex items-center gap-2.5 font-heading text-2xl font-bold tracking-tight text-fg transition hover:text-primary"
             >
-              <Sparkles className="h-5 w-5 text-primary" />
-              {site.name}
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-primary/40 bg-primary/10 text-primary shadow-glow">
+                <Flame className="h-4 w-4" />
+              </span>
+              <span>{site.name}</span>
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
               {footer.tagline}
             </p>
-            <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-primary/25 bg-surface/80 px-3.5 py-1.5 text-xs font-semibold text-primary shadow-sm">
+            <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-primary/25 bg-surface/90 px-3.5 py-1.5 text-xs font-semibold text-primary shadow-spec">
               <span>📍 Eid Gah Chowk, Bahawalpur</span>
             </div>
           </div>
 
           {/* Quick Links Col */}
           <div>
-            <h2 className="font-heading text-sm font-bold uppercase tracking-wider text-fg">
+            <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-fg">
               {footer.quickLinksTitle}
-            </h2>
+            </h3>
             <ul className="mt-5 space-y-2.5">
               {footer.links.map((link) => (
                 <li key={link.href}>
@@ -61,15 +63,15 @@ export function Footer() {
 
           {/* Contact & Socials Col */}
           <div>
-            <h2 className="font-heading text-sm font-bold uppercase tracking-wider text-fg">
+            <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-fg">
               {footer.contactTitle}
-            </h2>
+            </h3>
             <ul className="mt-5 space-y-3 text-sm text-muted">
               <li className="flex gap-2.5">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
                 <a
                   href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}
-                  className="font-semibold transition hover:text-primary"
+                  className="font-semibold text-fg transition hover:text-primary"
                 >
                   {contact.phone}
                 </a>
@@ -95,7 +97,7 @@ export function Footer() {
                   href={social.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full border border-line bg-surface p-2.5 text-muted shadow-sm transition hover:scale-110 hover:border-primary/40 hover:text-primary hover:shadow-card"
+                  className="rounded-full border border-line bg-surface p-2.5 text-muted shadow-sm transition hover:scale-110 hover:border-primary/50 hover:text-primary hover:bg-surface-elevated"
                   aria-label="Facebook"
                 >
                   <Facebook className="h-4 w-4" />
@@ -106,7 +108,7 @@ export function Footer() {
                   href={social.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full border border-line bg-surface p-2.5 text-muted shadow-sm transition hover:scale-110 hover:border-primary/40 hover:text-primary hover:shadow-card"
+                  className="rounded-full border border-line bg-surface p-2.5 text-muted shadow-sm transition hover:scale-110 hover:border-primary/50 hover:text-primary hover:bg-surface-elevated"
                   aria-label="Instagram"
                 >
                   <Instagram className="h-4 w-4" />
@@ -117,7 +119,7 @@ export function Footer() {
                   href={social.tiktok}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full border border-line bg-surface p-2.5 text-muted shadow-sm transition hover:scale-110 hover:border-primary/40 hover:text-primary hover:shadow-card"
+                  className="rounded-full border border-line bg-surface p-2.5 text-muted shadow-sm transition hover:scale-110 hover:border-primary/50 hover:text-primary hover:bg-surface-elevated"
                   aria-label="TikTok"
                 >
                   <TikTokIcon className="h-4 w-4" />
@@ -127,7 +129,7 @@ export function Footer() {
                 href={social.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full border border-line bg-surface p-2.5 text-muted shadow-sm transition hover:scale-110 hover:border-primary/40 hover:text-primary hover:shadow-card"
+                className="rounded-full border border-line bg-surface p-2.5 text-muted shadow-sm transition hover:scale-110 hover:border-primary/50 hover:text-primary hover:bg-surface-elevated"
                 aria-label="WhatsApp"
               >
                 <MessageCircle className="h-4 w-4" />
@@ -137,9 +139,9 @@ export function Footer() {
         </div>
 
         {/* Bottom Copyright */}
-        <div className="mt-14 flex flex-col gap-3 border-t border-line/80 pt-8 text-center text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:text-left">
+        <div className="mt-14 flex flex-col gap-3 border-t border-line/40 pt-8 text-center text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:text-left">
           <p>{footer.copyright}</p>
-          <p className="font-semibold text-fg/70">{footer.madeIn}</p>
+          <p className="font-semibold text-fg/80">{footer.madeIn}</p>
         </div>
       </div>
     </footer>

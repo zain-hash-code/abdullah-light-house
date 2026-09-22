@@ -9,31 +9,43 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        page: "#faf7f2",
-        surface: "#fffcf7",
-        fg: "#1c1917",
-        muted: "#78716c",
-        line: "#e7e5e4",
+        page: "#0c0a09", // Obsidian Showroom deep backdrop
+        surface: "#161311", // Showroom velvet card surface
+        "surface-elevated": "#211c18", // Display plinth / elevated panel
+        fg: "#fafaf9", // High contrast warm off-white (WCAG AAA compliant)
+        muted: "#a8a29e", // Soft stone secondary text (WCAG AA compliant)
+        line: "rgba(212, 175, 55, 0.16)", // Delicate brass hairline border
+        "line-dim": "rgba(255, 255, 255, 0.08)", // Subtle divider
         primary: {
-          DEFAULT: "#b8943f",
-          hover: "#9a7a32",
-          soft: "#faf6ee",
-          muted: "rgba(184, 148, 63, 0.14)",
+          DEFAULT: "#d4af37", // Polished Imperial Brass
+          hover: "#e6c35c",
+          soft: "rgba(212, 175, 55, 0.12)",
+          muted: "rgba(212, 175, 55, 0.22)",
         },
         brass: "#c9a84c",
-        secondary: "#f5f0e8",
+        amber: {
+          warm: "#f59e0b",
+          glow: "rgba(245, 158, 11, 0.35)",
+        },
+        crystal: {
+          DEFAULT: "#fef08a",
+          highlight: "#ffffff",
+        },
+        secondary: "#12100e",
       },
       fontFamily: {
         heading: ["var(--font-display)", "Georgia", "serif"],
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
       },
       boxShadow: {
-        card: "0 1px 2px rgba(28, 25, 23, 0.05), 0 4px 20px rgba(28, 25, 23, 0.06)",
-        "card-hover":
-          "0 10px 28px rgba(28, 25, 23, 0.09), 0 4px 12px rgba(184, 148, 63, 0.12)",
-        nav: "0 4px 24px rgba(28, 25, 23, 0.07)",
-        glow: "0 8px 32px rgba(184, 148, 63, 0.22)",
-        inset: "inset 0 1px 0 rgba(255, 255, 255, 0.85)",
+        showroom: "0 10px 30px -10px rgba(0, 0, 0, 0.8), 0 0 1px 1px rgba(212, 175, 55, 0.12)",
+        "showroom-hover": "0 20px 40px -12px rgba(0, 0, 0, 0.95), 0 0 24px -2px var(--glow-ambient, rgba(212, 175, 55, 0.28)), 0 0 0 1px rgba(212, 175, 55, 0.35)",
+        nav: "0 4px 30px rgba(0, 0, 0, 0.75), 0 1px 0 rgba(212, 175, 55, 0.15)",
+        glow: "0 0 25px var(--glow-ambient, rgba(212, 175, 55, 0.35))",
+        "glow-lg": "0 0 50px var(--glow-ambient, rgba(212, 175, 55, 0.45))",
+        card: "0 4px 20px -2px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(212, 175, 55, 0.12)",
+        "card-hover": "0 12px 32px -4px rgba(0, 0, 0, 0.85), 0 0 20px var(--glow-ambient, rgba(212, 175, 55, 0.25)), 0 0 0 1px rgba(212, 175, 55, 0.32)",
+        spec: "inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 14px rgba(0, 0, 0, 0.5)",
       },
       keyframes: {
         shimmer: {
@@ -44,18 +56,15 @@ const config: Config = {
           "0%": { opacity: "0", transform: "translateY(12px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
         },
-        float: {
-          "0%, 100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-6px)" },
+        pulseGlow: {
+          "0%, 100%": { opacity: "0.4", transform: "scale(1)" },
+          "50%": { opacity: "0.8", transform: "scale(1.05)" },
         },
       },
       animation: {
-        shimmer: "shimmer 3s linear infinite",
-        "fade-up": "fade-up 0.7s ease forwards",
-        float: "float 4s ease-in-out infinite",
-      },
-      backgroundSize: {
-        "shimmer-size": "200% 100%",
+        shimmer: "shimmer 4s linear infinite",
+        "fade-up": "fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards",
+        "pulse-glow": "pulseGlow 3s ease-in-out infinite",
       },
       transitionTimingFunction: {
         smooth: "cubic-bezier(0.4, 0, 0.2, 1)",

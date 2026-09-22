@@ -1,7 +1,7 @@
 // Section: Navbar
 "use client";
 
-import { Menu, MessageCircle, Phone, X } from "lucide-react";
+import { Menu, MessageCircle, Phone, X, Flame } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { siteConfig } from "@/lib/metadata";
@@ -37,42 +37,44 @@ export function Navbar() {
   }, [open]);
 
   const navClass = scrolled
-    ? "border-b border-line/80 bg-surface/90 shadow-nav backdrop-blur-xl"
-    : "border-b border-transparent bg-surface/70 backdrop-blur-md";
+    ? "border-b border-line bg-page/90 shadow-nav backdrop-blur-xl"
+    : "border-b border-transparent bg-page/70 backdrop-blur-md";
 
   return (
     <header
-      className={`sticky top-0 z-50 pt-[env(safe-area-inset-top,0px)] transition-[background-color,box-shadow,border-color] duration-300 ease-smooth ${navClass}`}
+      className={`sticky top-0 z-50 pt-[env(safe-area-inset-top,0px)] transition-all duration-300 ${navClass}`}
     >
       <div
         className={`relative mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8 ${
           open ? "z-[100]" : "z-10"
         }`}
       >
-        {/* Brand Logo with 3D Crystal Sparkle */}
+        {/* Brand Logo with Lantern Accent */}
         <Link
           href="#hero"
           className="group flex min-w-0 flex-col focus-visible:outline-none"
         >
-          <span className="flex items-center gap-1.5 truncate font-heading text-lg font-bold tracking-tight text-fg transition group-hover:text-primary sm:text-xl md:text-2xl">
-            <span className="text-primary transition-transform duration-300 group-hover:rotate-12">✦</span>
-            {site.name}
+          <span className="flex items-center gap-2 truncate font-heading text-lg font-bold tracking-tight text-fg transition group-hover:text-primary sm:text-xl md:text-2xl">
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-primary/40 bg-primary/10 text-primary shadow-glow transition-transform duration-300 group-hover:scale-105">
+              <Flame className="h-4 w-4" />
+            </span>
+            <span>{site.name}</span>
           </span>
-          <span className="hidden truncate text-[11px] font-medium tracking-wide text-muted sm:block">
+          <span className="hidden truncate text-[11px] font-medium tracking-wide text-muted/80 sm:block">
             {site.tagline}
           </span>
         </Link>
 
         {/* Desktop Navigation Links */}
         <nav
-          className="hidden items-center gap-1.5 rounded-full border border-line/80 bg-surface/80 px-4 py-1.5 shadow-sm backdrop-blur-md md:flex"
+          className="hidden items-center gap-1.5 rounded-full border border-line bg-surface/90 px-4 py-1.5 shadow-spec backdrop-blur-md md:flex"
           aria-label="Primary"
         >
           {footer.links.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="group relative rounded-full px-3.5 py-1.5 text-sm font-medium text-muted transition-colors hover:text-fg"
+              className="group relative rounded-full px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-muted transition-colors hover:text-fg"
             >
               <span className="relative z-10">{link.label}</span>
               <span
@@ -83,11 +85,11 @@ export function Navbar() {
           ))}
         </nav>
 
-        {/* Action Buttons */}
-        <div className="hidden items-center gap-2.5 md:flex">
+        {/* Desktop Action Buttons */}
+        <div className="hidden items-center gap-3 md:flex">
           <a
             href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}
-            className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/90 px-4 py-2 text-xs font-semibold text-fg shadow-sm transition hover:border-primary/40 hover:text-primary hover:shadow-card"
+            className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/90 px-4 py-2 text-xs font-semibold text-fg shadow-sm transition hover:border-primary/50 hover:text-primary hover:bg-surface"
           >
             <Phone className="h-3.5 w-3.5 text-primary" />
             <span className="hidden lg:inline">{contact.phone}</span>
@@ -98,17 +100,17 @@ export function Navbar() {
             href={social.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2 text-xs font-semibold text-stone-950 shadow-glow transition-all duration-300 ease-smooth hover:bg-primary-hover hover:shadow-card-hover hover:-translate-y-0.5 active:translate-y-0"
+            className="btn-primary py-2 text-xs font-bold"
           >
             <MessageCircle className="h-3.5 w-3.5" aria-hidden />
-            {site.navWhatsappLabel}
+            <span>{site.navWhatsappLabel}</span>
           </a>
         </div>
 
         {/* Mobile Hamburger Button */}
         <button
           type="button"
-          className="inline-flex h-11 min-h-[44px] w-11 min-w-[44px] shrink-0 touch-manipulation items-center justify-center rounded-xl border border-line bg-surface/90 text-fg transition hover:border-primary/40 hover:bg-primary-soft md:hidden"
+          className="inline-flex h-11 min-h-[44px] w-11 min-w-[44px] shrink-0 touch-manipulation items-center justify-center rounded-xl border border-line bg-surface/90 text-fg transition hover:border-primary/50 hover:bg-surface md:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -135,63 +137,59 @@ export function Navbar() {
           type="button"
           aria-label="Close menu overlay"
           tabIndex={open ? 0 : -1}
-          className={`absolute inset-0 bg-stone-950/40 backdrop-blur-[3px] transition-opacity duration-300 ${
+          className={`absolute inset-0 bg-stone-950/80 backdrop-blur-sm transition-opacity duration-300 ${
             open ? "opacity-100" : "opacity-0"
           }`}
           onClick={closeMenu}
         />
         <div
           tabIndex={-1}
-          className={`absolute right-0 top-0 flex max-h-[100dvh] w-[min(100vw-1rem,22rem)] flex-col overflow-y-auto overscroll-contain border-l border-line bg-surface p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(5rem,calc(env(safe-area-inset-top,0px)+4rem))] shadow-card-hover transition-transform duration-300 ease-smooth touch-pan-y ${
+          className={`absolute right-0 top-0 flex max-h-[100dvh] w-[min(100vw-1rem,22rem)] flex-col overflow-y-auto overscroll-contain border-l border-line bg-surface p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(5rem,calc(env(safe-area-inset-top,0px)+4rem))] shadow-showroom transition-transform duration-300 ease-smooth touch-pan-y ${
             open ? "translate-x-0" : "translate-x-full"
           }`}
         >
-          <div className="mb-4 rounded-2xl border border-primary/20 bg-primary-soft p-3">
+          <div className="mb-4 rounded-xl border border-primary/25 bg-primary/10 p-3">
             <div className="flex items-center gap-2">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-              </span>
-              <p className="text-xs font-semibold text-fg">Showroom Open in Bahawalpur</p>
+              <Flame className="h-4 w-4 text-primary" />
+              <p className="font-heading text-sm font-bold text-fg">
+                {site.name}
+              </p>
             </div>
-            <p className="mt-1 text-[11px] text-muted">{contact.hours}</p>
+            <p className="mt-1 text-[11px] text-muted">
+              Chiragh Alam Market, Bahawalpur
+            </p>
           </div>
 
-          <nav className="flex flex-col gap-1" aria-label="Mobile primary">
+          <nav className="flex flex-col gap-1" aria-label="Mobile">
             {footer.links.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                tabIndex={open ? 0 : -1}
-                className="rounded-xl px-3.5 py-3 text-base font-medium text-fg transition hover:bg-secondary hover:text-primary active:bg-secondary/80"
                 onClick={closeMenu}
+                className="rounded-xl px-4 py-3 text-sm font-semibold text-fg/90 transition hover:bg-white/5 hover:text-primary"
               >
                 {link.label}
               </a>
             ))}
           </nav>
 
-          <div className="mt-6 flex flex-col gap-2.5">
+          <div className="mt-6 flex flex-col gap-3 border-t border-line/50 pt-6">
             <a
-              href={social.whatsapp}
-              tabIndex={open ? 0 : -1}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] touch-manipulation items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-stone-950 shadow-glow transition hover:bg-primary-hover"
-              onClick={closeMenu}
+              href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}
+              className="btn-secondary w-full justify-center text-xs py-3"
             >
-              <MessageCircle className="h-4 w-4 shrink-0" aria-hidden />
-              {site.navWhatsappLabel} Consultation
+              <Phone className="h-4 w-4" />
+              <span>Call: {contact.phone}</span>
             </a>
 
             <a
-              href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}
-              tabIndex={open ? 0 : -1}
-              className="inline-flex min-h-[44px] touch-manipulation items-center justify-center gap-2 rounded-full border border-line bg-surface px-5 py-3 text-sm font-semibold text-fg transition hover:border-primary hover:text-primary"
-              onClick={closeMenu}
+              href={social.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary w-full justify-center text-xs py-3"
             >
-              <Phone className="h-4 w-4 shrink-0 text-primary" aria-hidden />
-              Call {contact.phone}
+              <MessageCircle className="h-4 w-4" />
+              <span>WhatsApp Showroom</span>
             </a>
           </div>
         </div>

@@ -24,6 +24,14 @@ export function ParticleField3D() {
   }, [current]);
 
   useEffect(() => {
+    // Respect user's motion preference
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -42,19 +50,19 @@ export function ParticleField3D() {
 
     window.addEventListener("resize", onResize);
 
-    const count = Math.min(36, Math.floor(width / 40));
+    const count = Math.min(28, Math.floor(width / 50));
     const particles: Particle[] = [];
 
     for (let i = 0; i < count; i++) {
       particles.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        size: Math.random() * 2.5 + 1.2,
-        speedX: (Math.random() - 0.5) * 0.35,
-        speedY: -Math.random() * 0.45 - 0.1,
-        opacity: Math.random() * 0.6 + 0.2,
+        size: Math.random() * 2 + 1,
+        speedX: (Math.random() - 0.5) * 0.25,
+        speedY: -Math.random() * 0.35 - 0.08,
+        opacity: Math.random() * 0.5 + 0.2,
         pulseSpeed: Math.random() * 0.02 + 0.01,
-        baseOpacity: Math.random() * 0.4 + 0.2,
+        baseOpacity: Math.random() * 0.35 + 0.15,
       });
     }
 
@@ -70,7 +78,6 @@ export function ParticleField3D() {
         p.x += p.speedX;
         p.y += p.speedY;
 
-        // Wrap around screen
         if (p.y < -10) {
           p.y = height + 10;
           p.x = Math.random() * width;
@@ -78,14 +85,14 @@ export function ParticleField3D() {
         if (p.x < -10) p.x = width + 10;
         if (p.x > width + 10) p.x = -10;
 
-        const currentOpacity = p.baseOpacity + Math.sin(t + p.pulseSpeed * 100) * 0.2;
+        const currentOpacity = p.baseOpacity + Math.sin(t + p.pulseSpeed * 100) * 0.15;
 
         ctx.save();
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fillStyle = hex;
-        ctx.globalAlpha = Math.max(0.05, Math.min(0.85, currentOpacity));
-        ctx.shadowBlur = 12;
+        ctx.globalAlpha = Math.max(0.05, Math.min(0.7, currentOpacity));
+        ctx.shadowBlur = 10;
         ctx.shadowColor = hex;
         ctx.fill();
         ctx.restore();
@@ -105,7 +112,7 @@ export function ParticleField3D() {
   return (
     <canvas
       ref={canvasRef}
-      className="pointer-events-none fixed inset-0 z-[1] opacity-65"
+      className="pointer-events-none fixed inset-0 z-[1] opacity-50"
       aria-hidden
     />
   );

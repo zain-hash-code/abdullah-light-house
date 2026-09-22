@@ -4,7 +4,7 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 
 export type LightingMood = "luxury-gold" | "warm-amber" | "crystal-white";
 
-interface MoodSettings {
+export interface MoodSettings {
   name: string;
   label: string;
   kelvin: string;
@@ -16,31 +16,31 @@ interface MoodSettings {
 
 export const MOODS: Record<LightingMood, MoodSettings> = {
   "luxury-gold": {
-    name: "Luxury Gold",
-    label: "Royal 2700K",
+    name: "Royal Gold",
+    label: "Royal Gold (2700K)",
     kelvin: "2700K",
-    colorHex: "#b8943f",
-    glowColor: "rgba(184, 148, 63, 0.4)",
-    ambientHex: "#faf7f2",
-    description: "Signature warm champagne and brushed brass luster",
+    colorHex: "#d4af37",
+    glowColor: "rgba(212, 175, 55, 0.45)",
+    ambientHex: "#14110d",
+    description: "Curated warm champagne & polished brass showroom luster",
   },
   "warm-amber": {
     name: "Warm Amber",
-    label: "Cozy 2200K",
+    label: "Warm Amber (2200K)",
     kelvin: "2200K",
-    colorHex: "#d97706",
-    glowColor: "rgba(217, 119, 6, 0.45)",
-    ambientHex: "#fbf6ef",
-    description: "Intimate vintage candlelight glow for drawing rooms",
+    colorHex: "#f59e0b",
+    glowColor: "rgba(245, 158, 11, 0.5)",
+    ambientHex: "#161008",
+    description: "Intimate drawing room incandescent candlelight warmth",
   },
   "crystal-white": {
-    name: "Crystal Radiance",
-    label: "Brilliant 4000K",
+    name: "Crystal Day",
+    label: "Crystal Day (4000K)",
     kelvin: "4000K",
-    colorHex: "#ca8a04",
-    glowColor: "rgba(202, 138, 4, 0.35)",
-    ambientHex: "#f8f9fa",
-    description: "Crisp crystalline daylight brilliance",
+    colorHex: "#e2d490",
+    glowColor: "rgba(235, 222, 160, 0.38)",
+    ambientHex: "#0e1116",
+    description: "Crisp crystalline diamond refraction & daylight clarity",
   },
 };
 
@@ -64,6 +64,7 @@ export function LightingMoodProvider({ children }: { children: React.ReactNode }
     const settings = MOODS[mood];
     root.style.setProperty("--color-primary", settings.colorHex);
     root.style.setProperty("--glow-ambient", settings.glowColor);
+    root.style.setProperty("--ambient-backdrop", settings.ambientHex);
   }, [mood]);
 
   return (
